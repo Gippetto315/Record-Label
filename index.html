@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Record Label">
+<meta name="theme-color" content="#f2ead9">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Record Label</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Layout: record-store sleeve. Cream paper, black ink, hard offset shadows, poster type; sticky cash sticker, dashboard home, five-tab dock */
+:root{
+  --bg:#f2ead9;--paper:#fffaf0;--paper2:#ece2cc;--ink:#16130f;--muted:#6b6254;--dim:#9a8f7c;
+  --red:#e8402a;--red-deep:#a92a17;--yellow:#ffcf3a;--blue:#2b59c3;--green:#1f8a4c;
+  --display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --body:"Archivo",system-ui,-apple-system,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --sh:4px 4px 0 var(--ink);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font:600 15px/1.4 var(--body);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;
+  background-image:radial-gradient(rgba(22,19,15,.05) 1px,transparent 1px);background-size:5px 5px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.num{font-variant-numeric:tabular-nums}
+.app{max-width:520px;margin:0 auto;padding:0 16px calc(104px + env(safe-area-inset-bottom,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:3px solid var(--ink);margin-bottom:16px}
+.brand{font:400 24px/1 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.brand span{color:var(--red)}
+.chip{display:flex;gap:6px;align-items:baseline;background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px;font:700 12px var(--mono);box-shadow:3px 3px 0 var(--ink);white-space:nowrap;transform:rotate(-2deg)}
+.chip b{font-weight:700}
+h2{font:400 22px/1 var(--display);margin:0;text-transform:uppercase;letter-spacing:.01em}
+.sec{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sechead small,.sechead button.sub{font:700 11px var(--mono);color:var(--muted);text-transform:uppercase}
+.lbl{font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* hero: a record sleeve */
+.hero{display:flex;flex-direction:column;gap:10px;background:var(--ink);color:var(--paper);padding:18px 16px 16px;border-radius:6px;box-shadow:6px 6px 0 var(--red);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,var(--red) 0 15%,var(--ink) 16% 18%,transparent 19%),repeating-radial-gradient(circle,#24201b 0 2px,#16130f 3px 5px);opacity:.95}
+@media (prefers-reduced-motion:no-preference){.hero::after{animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.hero .lbl{color:#bdb3a0;position:relative;z-index:1}
+.nw{font:400 clamp(46px,15vw,64px)/.95 var(--display);letter-spacing:.005em;color:var(--paper);position:relative;z-index:1}
+.lvrow{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.rank{font:700 11px/1 var(--mono);text-transform:uppercase;color:var(--ink);background:var(--yellow);padding:6px 9px;border-radius:3px;white-space:nowrap}
+.prog{flex:1;height:10px;border:2px solid var(--paper);border-radius:2px;overflow:hidden;background:transparent}
+.prog i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 6px,#ff6a52 6px 8px)}
+.sub{font-size:12.5px;color:var(--muted)}
+.sub b{color:var(--ink)}
+.hero .sub{color:#bdb3a0;position:relative;z-index:1}.hero .sub b{color:var(--paper)}
+/* stat grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--paper);border:2.5px solid var(--ink);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left;box-shadow:var(--sh)}
+.box .v{font:400 26px/1.05 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box .v.g{color:var(--ink)} .box .v.e{color:var(--green)} .box .v.h{color:var(--red)} .box .v.r{color:var(--red)}
+.box small{font:700 11px var(--mono);color:var(--muted)}
+.box.wide{grid-column:1/-1}
+.box:nth-child(2){background:var(--yellow)} .box:nth-child(2) .lbl,.box:nth-child(2) small{color:var(--ink)}
+/* cards & rows */
+.card{background:var(--paper);border:2.5px solid var(--ink);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh)}
+.card.alert{background:#ffe3dc;box-shadow:4px 4px 0 var(--red)}
+.card.goldc{background:var(--paper);box-shadow:4px 4px 0 var(--blue);border-color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px;min-width:0}
+.row .grow{flex:1;min-width:0}
+.row .grow b,.row .grow .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.goldc .row .grow .sub{white-space:normal}
+.r{font:700 13px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.r.g{color:var(--ink)} .r.e{color:var(--green)} .r.h{color:var(--red)}
+.list{display:flex;flex-direction:column}
+.list>*{padding:10px 0;border-top:2px dashed rgba(22,19,15,.25)}
+.list>*:first-child{border-top:0;padding-top:0}
+.list>*:last-child{padding-bottom:0}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 17px var(--display);color:var(--paper);border:2.5px solid var(--ink);
+  background:hsl(var(--h) 62% 45%);box-shadow:2px 2px 0 var(--ink)}
+.cv{flex:none;width:42px;height:42px;border-radius:3px;position:relative;border:2.5px solid var(--ink);
+  background:linear-gradient(135deg,hsl(var(--h) 70% 55%) 0 50%,hsl(calc(var(--h) + 140) 65% 50%) 50%)}
+.cv::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
+.tag{font:700 10px var(--mono);text-transform:uppercase;padding:4px 7px;border-radius:3px;border:2px solid var(--ink);background:var(--paper2);white-space:nowrap}
+.tag.hot{background:var(--red);color:var(--paper)}
+.tag.gold{background:var(--yellow)}
+.tag.em{background:#bfe8cf}
+.meter{display:grid;grid-template-columns:64px 1fr 34px;gap:8px;align-items:center;font:700 11px var(--mono);color:var(--muted);text-transform:uppercase}
+.meter span.t{height:12px;border:2px solid var(--ink);border-radius:2px;overflow:hidden;background:var(--paper2)}
+.meter span.t i{display:block;height:100%;background:var(--blue)}
+.meter.f span.t i{background:var(--red)}
+.meter .n{text-align:right;color:var(--ink)}
+.rng{display:grid;grid-template-columns:72px 1fr 52px;gap:8px;align-items:center;font:700 11px var(--mono);color:var(--muted);text-transform:uppercase}
+.rng span.t{position:relative;height:12px;border:2px solid var(--ink);border-radius:2px;background:var(--paper2);overflow:hidden}
+.rng span.t i{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--blue) 0 4px,#5b82dd 4px 8px)}
+.rng.pot span.t i{background:repeating-linear-gradient(45deg,var(--red) 0 4px,#ff6a52 4px 8px)}
+.rng .n{text-align:right;color:var(--ink);text-transform:none}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border:2.5px solid var(--ink);border-radius:6px;background:var(--paper);text-align:left;box-shadow:2px 2px 0 var(--ink)}
+.actb b{font:400 15px/1 var(--display);text-transform:uppercase}
+.actb small{font:700 10px var(--mono);color:var(--muted)}
+.actb.done{background:var(--paper2);box-shadow:none}
+.actb.run{background:var(--yellow)}
+.seg{display:flex;border:2.5px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:var(--sh)}
+.seg button{flex:1;padding:10px 0;font:400 17px var(--display);text-transform:uppercase;background:var(--paper)}
+.seg button+button{border-left:2.5px solid var(--ink)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.clock{font:700 11px var(--mono);white-space:nowrap}
+.clock.urgent{color:var(--red)}
+.btns{display:flex;gap:10px}
+.btn{flex:1;border-radius:6px;padding:12px;font:400 18px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--paper);background:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--red);transition:transform .06s,box-shadow .06s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--red)}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.btn.ghost:active:not(:disabled){box-shadow:0 0 0 var(--ink)}
+.btn.hotb{background:var(--red);color:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+.btn.sm{flex:none;padding:10px 12px;font-size:15px}
+.timer{height:10px;border:2px solid var(--ink);border-radius:2px;overflow:hidden;background:var(--paper2)}
+.timer i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--red) 0 6px,#ff6a52 6px 12px)}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px;border-radius:6px;background:var(--paper);border:2.5px solid var(--ink)}
+.opt.on{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.list>.opt{margin-bottom:8px;border-top:2.5px solid var(--ink)}
+.list>.opt:first-child{padding-top:11px}
+.list>.opt:last-child{padding-bottom:11px;margin-bottom:0}
+.pos{flex:none;width:30px;font:400 26px/1 var(--display);text-align:center}
+.mv{flex:none;width:30px;font:700 10px var(--mono);text-align:center;color:var(--muted)}
+.mv.up{color:var(--green)} .mv.dn{color:var(--red)} .mv.nw{color:var(--blue)}
+.mine .pos{color:var(--red)}
+.mine{background:var(--yellow);margin:0 -14px;padding-left:14px!important;padding-right:14px!important;border-top:2.5px solid var(--ink)!important;border-bottom:2.5px solid var(--ink)}
+.mine+.mine{border-top:0!important}
+.act{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:baseline;font-size:13.5px}
+.act i{width:9px;height:9px;border:2px solid var(--ink);background:var(--paper2);margin-top:4px;transform:rotate(45deg)}
+.act i.g{background:var(--yellow)} .act i.h{background:var(--red)} .act i.r{background:var(--ink)}
+.act time{font:700 10px var(--mono);color:var(--dim)}
+.empty{color:var(--muted);text-align:center;padding:18px 6px;font-size:14px}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.dock button{padding:10px 0 12px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 10px var(--mono);text-transform:uppercase;color:#a59c8a}
+.dock button svg{width:22px;height:22px}
+.dock button.on{color:var(--ink);background:var(--yellow)}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(22,19,15,.5);z-index:40;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:86vh;overflow:auto;background:var(--bg);border-top:3px solid var(--ink);border-radius:10px 10px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));display:none}
+.sheet.open,.scrim.open{display:block}
+.sheet .in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.grab{width:44px;height:5px;border-radius:2px;background:var(--ink);margin:0 auto 4px}
+.sheet .box:nth-child(2){background:var(--paper)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 66px);transform:translateX(-50%) rotate(-1deg);z-index:50;background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);box-shadow:var(--sh);border-radius:4px;padding:10px 14px;font-size:13.5px;max-width:92vw;display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="brand">Record <span>Label</span></div><div class="chip">Cash <b class="num" id="cash">$0</b></div></div>
+  <main id="view"></main>
+</div>
+<nav class="dock"><div id="dock"></div></nav>
+<div class="scrim" id="scrim" data-a="close"></div>
+<div class="sheet" id="sheet"><div class="in" id="sheetin"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============ TUNING ============ */
+const YEAR = 86400;                 // 1 real day = 1 game year
+const WEEK = YEAR/52;               // ~27.7 real minutes
+const START_AGE = 18;
+const OFFLINE_CAP = 49.99*3600;
+const OPEN_H=10, CLOSE_H=2;          // real local clock: 10 AM to 2 AM
+const PAY = 0.004;                  // $ per stream before the artist's cut
+const FAN_GROW = 0.04;             // new fans per stream
+const HQ = [
+  {name:"Mom's Garage",      cost:0,    cap:3e3,   slots:2,  studios:1, rent:6},
+  {name:"Rehearsal Space",   cost:400,  cap:8.6e3, slots:3,  studios:1, rent:12},
+  {name:"Strip Mall Unit",   cost:5000, cap:2.5e4, slots:3,  studios:2, rent:80},
+  {name:"Indie Office",      cost:25000,cap:7.1e4, slots:4,  studios:2, rent:400},
+  {name:"Converted Church",  cost:200000,cap:2e5,   slots:5,  studios:2, rent:3200},
+  {name:"Studio Loft",       cost:850000,cap:5.8e5, slots:6,  studios:2, rent:17000},
+  {name:"Downtown Floor",    cost:6000000,cap:1.7e6, slots:8,  studios:3, rent:72000},
+  {name:"Label Building",    cost:40000000,cap:4.8e6, slots:10, studios:3, rent:290000},
+  {name:"Skyline Tower",     cost:270000000,cap:1.4e7, slots:12, studios:4, rent:950000},
+  {name:"Global HQ",         cost:560000000,cap:4e7,   slots:15, studios:4, rent:2600000}
+];
+const STUDIOS = [
+  {name:"Bedroom demo",    cost:20,     min:2,  q:.6,  hq:0, note:"One mic, one closet"},
+  {name:"Local studio",    cost:300,    min:6,  q:.8,  hq:2, note:"Carpet on the walls"},
+  {name:"Pro studio",      cost:5000,   min:15, q:1,   hq:4, note:"Real engineer, real coffee"},
+  {name:"Hit producer",    cost:8e4,    min:30, q:1.15,hq:6, note:"Has a Grammy, mentions it"},
+  {name:"Legend producer", cost:13e5,   min:60, q:1.3, hq:8, note:"Only answers by fax"}
+];
+const RANKS=[[0,"Busker"],[500,"Open Mic Regular"],[2e3,"Bedroom Label"],[5e3,"Demo Dealer"],[1e4,"Local Legend"],[25e3,"Indie Darling"],[5e4,"Tastemaker"],[1e5,"Scene Kingpin"],[25e4,"Regional Force"],[5e5,"Hitmaker"],[1e6,"Millionaire Mogul"],[25e5,"Chart Topper"],[5e6,"Industry Name"],[1e7,"Power Broker"],[25e6,"Major Player"],[5e7,"Music Baron"],[1e8,"Hit Factory"],[25e7,"Empire"],[5e8,"Global Icon"],[1e9,"Billionaire"]];
+const GENRES=["Pop","Indie","Folk","Acoustic","Metal","Rap","Electro-pop","Country","R&B"];
+const FIRST=["Juniper","Lil","Mara","Cassidy","Nora","Benny","Ivy","Gus","Delia","Tate","Wren","Sol","Bea","Rico","Kid","Sister","Velvet","Neon","Ruby","Otis","Lux","Echo","Dakota","Moss","Sunny","Rocco","Faye","Jett","Indigo","Mikey"];
+const LAST=["Vale","Tuesday","Static","Rook","Gloam","Lux","Wreck","Halloway","Frost","Ember","Okafor","Navarro","Thunder","Moonlight","Parking Lot","Voltage","Hymn","Deacon","Sparks","Calloway","Reyes","Ballast","Glimmer","Malone","Ashby","Kingsley"];
+const BANDS=["The Rust Belts","Dead Battery","Echo Pharmacy","Hollow Pines","The Late Fees","Paper Satellites","Moss Kingdom","The Gravel Choir","Crash Diet Club","Glass Uncle","Northbound Static","The Wet Paint","Brass Orphans","Moth Parade","The Quiet Riots"];
+const ADJ=["Gravel","Neon","Paper","Midnight","Cheap","Golden","Broken","Velvet","Static","Borrowed","Electric","Last","Rented","Lucky","Quiet","Burnt","Sugar","Heavy","Slow","Wild"];
+const NOUN=["Lullaby","Heart","Highway","Motel","Summer","Ghosts","Money","Rain","Signal","Church","Engine","Kiss","Parade","Wires","Weekend","Halo","Fever","Static","Taillights","Gospel"];
+const RIVALS=["Velvet Static","Gold Tooth","Basement Saints","Pinecone Audio","Sad Lamp Music","Big Hat Records"];
+
+/* ============ HELPERS ============ */
+let rnd=Math.random;
+function seeded(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(a,b)=>Math.floor(rnd()*(b-a+1))+a, rf=(a,b)=>a+rnd()*(b-a), pick=a=>a[Math.floor(rnd()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function short(n){const a=Math.abs(n),s=n<0?"-":"";if(a>=1e9)return s+(a/1e9).toFixed(2)+"B";if(a>=1e6)return s+(a/1e6).toFixed(2)+"M";if(a>=1e4)return s+(a/1e3).toFixed(1)+"K";return s+Math.round(a).toLocaleString("en-US")}
+const $=n=>(n<0?"-$":"$")+(Math.abs(n)<1e4?Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):short(Math.abs(n)));
+const $h=n=>$(n)+"/hr";
+const hue=s=>{let n=7;for(const c of s)n=(n*31+c.charCodeAt(0))%360;return n};
+const av=n=>`<span class="av" style="--h:${hue(n)}">${n.replace(/^The /,"").split(" ").map(w=>w[0]).slice(0,2).join("")}</span>`;
+const cv=t=>`<span class="cv" style="--h:${hue(t)}"></span>`;
+function dur(sec){sec=Math.max(0,Math.ceil(sec));const m=Math.floor(sec/60),s=sec%60;return m>=60?Math.floor(m/60)+"h "+(m%60)+"m":m+":"+String(s).padStart(2,"0")}
+
+/* ============ STATE ============ */
+let S;
+function fresh(){
+  S={v:1,cash:100,clock:Date.now(),rentEarned:0,wasOpen:null,hq:0,played:0,last:Date.now(),id:1,artists:[],songs:[],leads:[],trip:null,sessions:[],log:[],asks:[],
+     streams:0,earned:0,peak:100,hot:pick(GENRES),hotWeek:0,week:0,chartPrev:{},chart:[],rivals:[],label:"Folding Table Records"};
+  for(let i=0;i<14;i++)addRival(rf(0,10));
+}
+function newTitle(){for(let i=0;i<20;i++){const t=pick(ADJ)+" "+pick(NOUN);if(!S.songs.some(s=>s.title===t)&&!S.sessions.some(s=>s.title===t))return t}return pick(ADJ)+" "+pick(NOUN)+" II"}
+const age=()=>START_AGE+Math.floor(S.played/YEAR);
+const gweeks=t=>(S.played-t)/WEEK;
+const art=id=>S.artists.find(a=>a.id===id);
+function say(t,c=""){S.log.unshift({t,c,at:S.played});if(S.log.length>60)S.log.length=60}
+function newName(){return rnd()<.3?pick(BANDS.filter(b=>!S.artists.some(a=>a.name===b)))||pick(FIRST)+" "+pick(LAST):pick(FIRST)+" "+pick(LAST)}
+/* ---------- scouting ---------- */
+const VENUES=[
+  {name:"Open Mic Night",     cost:10,     min:5,  n:2, mean:28, acc:1,    star:.015, hq:0, note:"Brave people, cheap beer"},
+  {name:"Online Deep Dive",   cost:0,      min:10, n:3, mean:33, acc:1.15, star:.02,  hq:0, online:true, note:"Bedroom uploads. Some are overproduced."},
+  {name:"Bar Circuit",        cost:80,     min:15, n:2, mean:40, acc:.95,  star:.025, hq:1, note:"Working bands, sticky floors"},
+  {name:"College Showcase",   cost:1500,   min:30, n:3, mean:48, acc:.9,   star:.035, hq:3, note:"Hungry, trained, broke"},
+  {name:"Festival Side Stage",cost:40000,  min:45, n:3, mean:56, acc:.85,  star:.05,  hq:5, note:"Proven crowds, other scouts everywhere"},
+  {name:"Industry Showcase",  cost:900000, min:60, n:4, mean:64, acc:.75,  star:.07,  hq:7, note:"Polished acts with lawyers"}
+];
+const ACTS={
+  demo: {name:"Hear demos",    min:3,  cost:l=>0,                                  eff:{talent:.7,pot:.8}},
+  watch:{name:"Watch a set",   min:5,  cost:l=>Math.max(5,Math.round(l.fee*0.02)),  eff:{talent:.5,charisma:.45}},
+  ask:  {name:"Ask around",    min:8,  cost:l=>Math.max(5,Math.round(l.fee*0.01)),  eff:{ego:.4,work:.4}},
+  trial:{name:"Trial session", min:12, cost:l=>Math.max(20,Math.round(l.fee*0.08)), eff:{pot:.45,talent:.6}}
+};
+const STATS=[["talent","Talent"],["pot","Potential"],["charisma","Charisma"],["ego","Ego"],["work","Work ethic"]];
+const scoutsMax=()=>1+(S.hq>=3)+(S.hq>=6);
+const scoutsOut=()=>(S.trip?1:0)+S.leads.filter(l=>l.job).length;
+const gauss=()=>(rnd()+rnd()+rnd()-1.5)*2;
+function guess(truth,hw,skewUp){const w=Math.min(100,hw*2);const lo=skewUp?truth-rnd()*w*0.25:truth-rnd()*w;const L=clamp(Math.round(lo),0,100-Math.round(w));return [Math.min(L,truth),Math.max(L+Math.round(w),truth)]}
+function narrow(r,truth,f){const w=Math.max(2,Math.round((r[1]-r[0])*f));const lo=clamp(Math.round(truth-rnd()*w),Math.max(r[0],truth-w),Math.min(r[1]-w,truth));return [lo,lo+w]}
+function genLead(V){
+  const talent=clamp(Math.round(V.mean+gauss()*14),3,95);
+  const pot=rnd()<V.star?ri(88,99):clamp(talent+Math.round(rnd()*rnd()*35),talent,97);
+  const T={talent,pot,charisma:ri(10,95),ego:ri(5,95),work:ri(10,95)};
+  const E={talent:guess(talent,22*V.acc,V.online),pot:guess(pot,30*V.acc,V.online),charisma:guess(T.charisma,25*V.acc),ego:guess(T.ego,30),work:guess(T.work,30)};
+  const cap=HQ[S.hq].cap,fans=Math.round(cap*rf(.01,.1)*(1+V.mean/60)),seen=(E.talent[0]+E.talent[1])/2;
+  const fee=Math.round((fans*0.05+seen*seen*0.02*Math.pow(3.2,S.hq))*rf(.85,1.15))+25;
+  const life=rf(2,7)*3600*(pot>=88?0.55:1);
+  return {id:S.id++,name:newName(),genre:pick(GENRES),where:V.name,T,E,done:{},fans,fee,cut:clamp(Math.round(18+T.ego/6),18,35),deadline:S.played+life,job:null};
+}
+function sendScout(vi){
+  const V=VENUES[vi];if(!V||S.trip||V.hq>S.hq||S.cash<V.cost||scoutsOut()>=scoutsMax())return false;
+  S.cash-=V.cost;S.trip={vi,end:S.played+V.min*60,len:V.min*60};
+  say(`Scout headed to the ${V.name.toLowerCase()}${V.cost?" ("+$(V.cost)+")":""}.`);return true;
+}
+function investigate(id,k){
+  const l=S.leads.find(x=>x.id===id),A=ACTS[k];if(!l||l.job||l.done[k]||scoutsOut()>=scoutsMax())return false;
+  const c=A.cost(l);if(S.cash<c)return false;S.cash-=c;l.job={k,end:S.played+A.min*60,len:A.min*60};return true;
+}
+const mid=r=>(r[0]+r[1])/2;
+const rng=r=>r[0]===r[1]?String(r[0]):r[0]+"–"+r[1];
+function scoutStep(){
+  if(S.trip&&S.trip.end<=S.played){const V=VENUES[S.trip.vi];S.trip=null;const k=ri(Math.max(1,V.n-1),V.n);
+    for(let i=0;i<k;i++)S.leads.unshift(genLead(V));
+    if(S.leads.length>8)S.leads.length=8;
+    say(`Scout's back from the ${V.name.toLowerCase()} with ${k} lead${k===1?"":"s"}.`,"g")}
+  S.leads.forEach(l=>{if(l.job&&l.job.end<=S.played){const k=l.job.k,A=ACTS[k];l.job=null;l.done[k]=true;
+    const out=[];for(const st in A.eff){l.E[st]=narrow(l.E[st],l.T[st],A.eff[st]);out.push(STATS.find(x=>x[0]===st)[1].toLowerCase()+" "+rng(l.E[st]))}
+    say(`${A.name} on <b>${l.name}</b>: ${out.join(", ")}.`)}});
+  S.leads.filter(l=>l.deadline<=S.played).forEach(l=>say(`<b>${l.name}</b> signed with ${pick(RIVALS)}.${l.T.pot>=88?" Word is they're going to be huge.":""}`,l.T.pot>=88?"r":""));
+  S.leads=S.leads.filter(l=>l.deadline>S.played);
+}
+function passLead(id){S.leads=S.leads.filter(l=>l.id!==id)}
+const capFor=a=>HQ[S.hq].cap*(a&&a.star?1.5:1);
+function addRival(ageW=0){
+  const cap=Math.max(HQ[S.hq].cap*0.12,...S.artists.map(a=>a.fans),0);
+  S.rivals.push({id:"r"+S.id++,title:pick(ADJ)+" "+pick(NOUN),artist:rnd()<.3?pick(BANDS):pick(FIRST)+" "+pick(LAST),label:pick(RIVALS),genre:pick(GENRES),peak:(cap*0.6+300)*0.42*rf(.35,1.5),born:S.played-ageW*WEEK});
+}
+const decay=w=>0.06+0.94*Math.exp(-w/8);
+const qf=q=>Math.pow(q/60,2);
+function rawRate(s){ // streams per hour before chart boost
+  const a=art(s.aid), fans=a?a.fans:s.fans;
+  return (fans*0.6+300)*qf(s.q)*decay(gweeks(s.born))*(s.genre===S.hot?1.15:1);
+}
+const rivalRate=r=>r.peak*decay(gweeks(r.born))*(r.genre===S.hot?1.15:1);
+function boost(id){const p=S.chart.indexOf(id);return p<0?1:1+(10-p)*0.1}
+const rate=s=>rawRate(s)*boost(s.id);
+function labelCut(s){return 1-s.cut/100}
+const songIncome=s=>rate(s)*PAY*labelCut(s);
+function totals(){
+  let streams=0,inc=0;S.songs.forEach(s=>{const r=rate(s);streams+=r;inc+=r*PAY*labelCut(s)});
+  const up=S.artists.reduce((n,a)=>n+a.upkeep,0),rent=rentRate();
+  return {streams,inc,rent,up,total:inc+rent,net:inc+rent-up};
+}
+const isOpen=ms=>{const h=new Date(ms).getHours();return h>=OPEN_H||h<CLOSE_H};
+const freeRooms=()=>Math.max(0,HQ[S.hq].studios-S.sessions.length);
+const occupancy=()=>clamp(0.5+0.05*S.chart.filter(id=>typeof id==="number").length,0.5,0.95);
+const rentRate=()=>isOpen(S.clock)?freeRooms()*HQ[S.hq].rent*occupancy():0;
+const catalogValue=()=>S.songs.reduce((n,s)=>n+songIncome(s),0)*120;
+const hqValue=()=>HQ.slice(1,S.hq+1).reduce((n,h)=>n+h.cost,0)*0.6;
+const netWorth=()=>S.cash+catalogValue()+hqValue();
+const rankIdx=nw=>{let l=0;RANKS.forEach((r,i)=>{if(nw>=r[0])l=i});return l};
+
+/* ============ ACTIONS ============ */
+function sign(id){
+  const l=S.leads.find(x=>x.id===id);
+  if(!l||l.job||S.cash<l.fee||S.artists.length>=HQ[S.hq].slots)return;
+  S.cash-=l.fee;S.leads=S.leads.filter(x=>x.id!==id);
+  const a={id:l.id,name:l.name,genre:l.genre,talent:l.T.talent,pot:l.T.pot,potE:l.E.pot,charisma:l.T.charisma,ego:l.T.ego,work:l.T.work,fans:l.fans,fee:l.fee,cut:l.cut,
+    upkeep:Math.max(1,Math.round(l.fee*0.004*100)/100),gigAt:0,signed:S.played,star:false};
+  S.artists.push(a);
+  say(`Signed <b>${a.name}</b> for ${$(a.fee)}. First rehearsal says talent ${a.talent}.`,"g");
+}
+function drop(id){const a=art(id);if(!a)return;a.gone=true;S.songs.filter(s=>s.aid===id).forEach(s=>s.fans=a.fans);
+  S.artists=S.artists.filter(x=>x.id!==id);S.sessions=S.sessions.filter(x=>x.aid!==id);say(`Dropped <b>${a.name}</b>. Their songs stay in your catalog.`,"r")}
+const busy=a=>S.sessions.some(x=>x.aid===a.id);
+function book(aid,si){
+  const a=art(aid),st=STUDIOS[si];
+  if(!a||busy(a)||st.hq>S.hq||S.cash<st.cost||S.sessions.length>=HQ[S.hq].studios)return false;
+  S.cash-=st.cost;
+  const q=clamp(Math.round(a.talent*st.q+a.charisma*.15+ri(-6,6)),1,100);
+  S.sessions.push({aid,si,q,end:S.played+st.min*60,len:st.min*60,title:newTitle()});
+  say(`<b>${a.name}</b> is in the ${st.name.toLowerCase()} (${$(st.cost)}).`);
+  return true;
+}
+function gigPay(a){return Math.round((12+a.fans*0.03*(0.5+a.charisma/100))*100)/100}
+function gig(aid){
+  const a=art(aid);if(!a||busy(a)||S.played<a.gigAt)return;
+  const p=gigPay(a);S.cash+=p;S.earned+=p;a.fans=Math.min(capFor(a),a.fans*1.01+5);a.talent=Math.min(a.pot||a.talent,a.talent+0.2);a.gigAt=S.played+600;
+  say(`<b>${a.name}</b> played a gig. ${$(p)} at the door.`,"g");
+}
+function upgradeHQ(){const n=HQ[S.hq+1];if(!n||S.cash<n.cost)return;S.cash-=n.cost;S.hq++;say(`Moved into the <b>${n.name}</b>. Bigger rooms, bigger fans.`,"g")}
+function answer(i,yes){
+  const q=S.asks[i];if(!q)return;const a=art(q.aid);S.asks.splice(i,1);if(!a)return;
+  if(yes){a.cut=q.to;S.songs.filter(s=>s.aid===a.id).forEach(s=>s.cut=q.to);say(`<b>${a.name}</b> got their raise to ${q.to}%.`)}
+  else if(rnd()<.45){drop(a.id);say(`<b>${a.name}</b> walked. Said you "don't get the vision."`,"r")}
+  else{a.ego=Math.max(10,a.ego-15);say(`<b>${a.name}</b> sulked, then got back to work.`)}
+}
+
+/* ============ SIMULATION ============ */
+function rankChart(){
+  const prev={};S.chart.forEach((id,i)=>prev[id]=i+1);S.chartPrev=prev;
+  const all=[...S.songs.map(s=>({id:s.id,r:rawRate(s)})),...S.rivals.map(r=>({id:r.id,r:rivalRate(r)}))];
+  S.chart=all.sort((a,b)=>b.r-a.r).slice(0,10).map(x=>x.id);
+  S.songs.forEach(s=>{const p=S.chart.indexOf(s.id)+1;if(!p)return;
+    if(!prev[s.id])say(`<b>${s.title}</b> enters the chart at #${p}.`,"h");
+    else if(p<prev[s.id]&&(!s.peakPos||p<s.peakPos))say(`<b>${s.title}</b> climbs to #${p}.`,"h");
+    if(!s.peakPos||p<s.peakPos)s.peakPos=p;
+    const a=art(s.aid);
+    if(a&&p<=3&&a.ego>70&&a.cut<45&&!S.asks.some(q=>q.aid===a.id)&&rnd()<.35)S.asks.push({aid:a.id,from:a.cut,to:Math.min(50,a.cut+ri(5,10))});
+  });
+}
+function weekly(){
+  S.week++;
+  for(let i=0;i<3;i++)addRival();
+  S.rivals=S.rivals.filter(r=>gweeks(r.born)<40);
+  if(S.week-S.hotWeek>=ri(6,10)){S.hot=pick(GENRES.filter(g=>g!==S.hot));S.hotWeek=S.week;say(`${S.hot} is suddenly cool. Everyone is having a ${S.hot.toLowerCase()} phase.`)}
+  rankChart();
+}
+function step(dt){ // dt seconds
+  const t0=S.played;S.played+=dt;S.clock=(S.clock||Date.now())+dt*1000;
+  const op=isOpen(S.clock);
+  if(S.wasOpen!==null&&op!==S.wasOpen)say(op?`Doors open. ${freeRooms()} room${freeRooms()===1?"":"s"} up for rent at ${$h(HQ[S.hq].rent)}.`:`Studio closed for the night. Rentals stop until 10 AM.`,op?"g":"");
+  S.wasOpen=op;
+  // finished sessions
+  S.sessions.filter(x=>x.end<=S.played).forEach(x=>{
+    const a=art(x.aid);if(!a)return;
+    S.songs.push({id:S.id++,aid:a.id,artist:a.name,title:x.title,genre:a.genre,q:x.q,cut:a.cut,born:x.end,studio:STUDIOS[x.si].name,streams:0,earned:0,fans:a.fans});
+    say(`<b>${x.title}</b> by ${a.name} is out. Quality ${x.q}.`,"g");
+    a.talent=Math.min(a.pot,Math.round((a.talent+Math.max(0,a.pot-a.talent)*0.05*(0.5+a.work/100))*10)/10);
+    if(a.potE&&a.potE[1]-a.potE[0]>2)a.potE=narrow(a.potE,a.pot,0.8);
+    if(!a.star&&a.talent>=85){a.star=true;say(`<b>${a.name}</b> is a star. Fan reach up 50%.`,"h")}
+  });
+  S.sessions=S.sessions.filter(x=>x.end>S.played);
+  // money
+  scoutStep();
+  const h=dt/3600;let inc=0;
+  S.songs.forEach(s=>{const r=rate(s)*h;s.streams+=r;S.streams+=r;const m=r*PAY*labelCut(s);s.earned+=m;inc+=m;
+    const a=art(s.aid);if(a)a.fans+=r*FAN_GROW*(1-a.fans/capFor(a))});
+  S.artists.forEach(a=>{a.fans=clamp(a.fans,0,capFor(a))});
+  const up=S.artists.reduce((n,a)=>n+a.upkeep,0)*h;
+  const rent=rentRate()*h;S.rentEarned=(S.rentEarned||0)+rent;
+  S.cash+=inc+rent-up;S.earned+=inc+rent;
+  if(Math.floor(S.played/WEEK)>Math.floor(t0/WEEK))weekly();
+  if(Math.floor(S.played/YEAR)>Math.floor(t0/YEAR))say(`Happy birthday. You're ${age()}.`,"g");
+  S.peak=Math.max(S.peak,netWorth());
+}
+function advance(sec){while(sec>0){const d=Math.min(60,sec);step(d);sec-=d}}
+
+/* ============ AUTOPILOT (preview prefill + balance sim) ============ */
+function bot(){
+  const up=S.artists.reduce((n,a)=>n+a.upkeep,0);
+  const n=HQ[S.hq+1];
+  if(n&&S.cash>=n.cost*1.1)upgradeHQ();
+  const saving=n&&S.cash>n.cost*0.35;
+  S.artists.forEach(a=>{gig(a.id)});
+  S.artists.forEach(a=>{if(!busy(a)){let b=-1;STUDIOS.forEach((st,i)=>{if(st.hq<=S.hq&&st.cost<=S.cash*(saving?.08:.3))b=i});if(b>=0)book(a.id,b)}});
+  // scouting: trip, then cheap checks, then sign the best read
+  S.leads.forEach(l=>{if(!l.done.demo)investigate(l.id,"demo");else if(!l.done.watch&&ACTS.watch.cost(l)<=S.cash*.05)investigate(l.id,"watch")});
+  if(!S.trip&&S.leads.filter(l=>!l.done.demo).length<2){let v=-1;VENUES.forEach((V,i)=>{if(V.hq<=S.hq&&V.cost<=S.cash*.12)v=i});if(v>=0)sendScout(v)}
+  const score=l=>mid(l.E.talent)*0.6+mid(l.E.pot)*0.4;
+  const ready=S.leads.filter(l=>!l.job&&l.done.demo).sort((x,y)=>score(y)-score(x));
+  if(S.artists.length<HQ[S.hq].slots)ready.forEach(l=>{if(S.artists.length<HQ[S.hq].slots&&score(l)>32&&l.fee<=S.cash*(S.artists.length?(saving?.15:.5):.85))sign(l.id)});
+  else if(ready[0]){const w=[...S.artists].sort((x,y)=>x.talent-y.talent)[0];if(score(ready[0])>w.talent+15&&ready[0].fee<S.cash*.2){drop(w.id);sign(ready[0].id)}}
+  while(S.asks.length)answer(0,true);
+}
+function autoplay(sec,every=600){while(sec>0){bot();advance(Math.min(every,sec));sec-=every}}
+
+/* ============ SAVE ============ */
+const KEY="record-label-v2";
+function save(){try{S.last=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const j=localStorage.getItem(KEY);if(j){S=JSON.parse(j);
+  if(!S.leads){S.leads=[];S.trip=null;delete S.scouts}
+  S.artists.forEach(a=>{if(a.pot==null){a.pot=clamp(Math.round(a.talent+rnd()*20),a.talent,97);a.potE=guess(a.pot,18);a.work=ri(25,85);a.star=false}});
+  return true}}catch(e){}return false}
+
+/* ============ VIEWS ============ */
+let UI={tab:"home",art:null,st:null,chartMode:"chart",confirm:null};
+const ICONS={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ roster:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>',
+ studio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>',
+ charts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ catalog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="13" height="13" rx="2"/><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="1"/></svg>'
+};
+const TABS=[["home","Home"],["roster","Roster"],["studio","Studio"],["charts","Charts"],["catalog","Catalog"]];
+const meter=(k,v,c="")=>`<div class="meter ${c}"><span>${k}</span><span class="t"><i style="width:${clamp(v,0,100)}%"></i></span><span class="n">${Math.round(v)}</span></div>`;
+const ago=at=>{const s=S.played-at;return s<60?"now":s<3600?Math.floor(s/60)+"m":s<86400?Math.floor(s/3600)+"h":Math.floor(s/86400)+"d"};
+const actRow=l=>`<div class="act"><i class="${l.c}"></i><span>${l.t}</span><time>${ago(l.at)}</time></div>`;
+
+function vHome(){
+  const T=totals(),nw=netWorth(),ri_=rankIdx(S.peak),nx=RANKS[ri_+1];
+  const pct=nx?clamp((nw-RANKS[ri_][0])/(nx[0]-RANKS[ri_][0])*100,0,100):100;
+  const mine=S.chart.map((id,i)=>[id,i]).filter(([id])=>!String(id).startsWith("r"));
+  const top=mine.length?S.songs.find(s=>s.id===mine[0][0]):null;
+  const n=HQ[S.hq+1];
+  let h=`<section class="hero"><span class="lbl">Net worth</span><div class="nw num">${$(nw)}</div>
+    <div class="lvrow"><span class="rank">Lv ${ri_+1} · ${RANKS[ri_][1]}</span><span class="prog"><i style="width:${pct}%"></i></span></div>
+    <div class="sub">${nx?`Next: <b>${nx[1]}</b> at ${$(nx[0])}`:"You made it."} · Age <b>${age()}</b> · Week ${S.week%52+1}</div></section>
+  <section class="sec"><div class="grid">
+    <div class="box wide"><span class="lbl">Income · royalties + rentals</span><span class="v e num">${$h(T.total)}</span><small>Net ${$h(T.net)}</small></div>
+    <div class="box"><span class="lbl">Streams</span><span class="v num">${short(T.streams)}/hr</span><small>${short(S.streams)} all time</small></div>
+    <div class="box"><span class="lbl">Catalog</span><span class="v g num">${$(catalogValue())}</span><small>${S.songs.length} songs</small></div>
+    <div class="box"><span class="lbl">Royalties</span><span class="v num">${$h(T.inc)}</span><small>Songs earn 24/7</small></div>
+    <div class="box"><span class="lbl">Fans</span><span class="v h num">${short(S.artists.reduce((n,a)=>n+a.fans,0))}</span><small>Reach cap ${short(HQ[S.hq].cap)} each</small></div>
+  </div></section>`;
+  if(S.asks.length){h+=`<section class="sec"><div class="sechead"><h2>Needs you</h2></div>${S.asks.map((q,i)=>{const a=art(q.aid);return a?`<div class="card alert"><div class="row">${av(a.name)}<div class="grow"><b>${a.name} wants a bigger cut</b><span class="sub">${q.from}% → ${q.to}% of their streams. Ego: ${Math.round(a.ego)}.</span></div></div><div class="btns"><button class="btn" data-a="ask" data-i="${i}" data-y="1">Pay them</button><button class="btn ghost" data-a="ask" data-i="${i}" data-y="0">Refuse</button></div></div>`:""}).join("")}</section>`}
+  h+=`<section class="sec"><div class="sechead"><h2>On the chart</h2><small>${mine.length} of 10 are yours</small></div><div class="card"><div class="list">${mine.length?mine.slice(0,3).map(([id,i])=>{const s=S.songs.find(x=>x.id===id);return `<div class="row"><span class="pos">${i+1}</span>${cv(s.title)}<div class="grow"><b>${s.title}</b><span class="sub">${s.artist}</span></div><span class="r e">${$h(songIncome(s))}</span></div>`}).join(""):`<div class="empty">Nothing charting yet. Record something.</div>`}</div></div></section>`;
+  { const op=isOpen(S.clock),fr=freeRooms(),H=HQ[S.hq],nextOpen=(()=>{const d=new Date(S.clock);if(op){d.setHours(CLOSE_H,0,0,0);if(d<=S.clock)d.setDate(d.getDate()+1)}else{d.setHours(OPEN_H,0,0,0);if(d<=S.clock)d.setDate(d.getDate()+1)}return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})})();
+    h+=`<section class="sec"><div class="sechead"><h2>Studio rentals</h2><small>Open 10 AM – 2 AM</small></div><div class="card ${op?"goldc":""}"><div class="row"><span class="tag ${op?"hot":""}" style="font-size:12px;padding:6px 10px">${op?"Open":"Closed"}</span><div class="grow"><b>${op?`${fr} of ${H.studios} room${H.studios===1?"":"s"} rented out`:"Doors locked"}</b><span class="sub">${op?`Closes at ${nextOpen} · ${Math.round(occupancy()*100)}% booked`:`Opens at ${nextOpen}`}${op&&fr<H.studios?" · your artists are using the rest":""}</span></div><span class="r e">${$h(T.rent)}</span></div><div class="sub">${$h(H.rent)} per room. Chart hits bring more bookings. Earned so far <b>${$(S.rentEarned||0)}</b>.</div></div></section>`; }
+  h+=`<section class="sec"><div class="sechead"><h2>In the studio</h2><small>${S.sessions.length} of ${HQ[S.hq].studios} rooms</small></div><div class="card">${S.sessions.length?`<div class="list">${S.sessions.map(sessRow).join("")}</div>`:`<div class="empty">Rooms are empty.</div>`}<button class="btn ghost" data-a="tab" data-id="studio">Book a session</button></div></section>`;
+  h+=`<section class="sec"><div class="sechead"><h2>Headquarters</h2><small>${HQ[S.hq].name}</small></div><div class="card goldc"><div class="row"><div class="grow"><b>${n?"Next: "+n.name:"Top floor"}</b><span class="sub">${n?`Fans per artist ${short(HQ[S.hq].cap)} → ${short(n.cap)} · Roster ${HQ[S.hq].slots} → ${n.slots}${n.studios>HQ[S.hq].studios?" · +1 studio room":""} · Rent ${$h(HQ[S.hq].rent)} → ${$h(n.rent)}`:"Nowhere left to move but the moon."}</span></div></div>${n?`<button class="btn" data-a="hq" ${S.cash<n.cost?"disabled":""}>Move in for ${$(n.cost)}</button>`:""}</div></section>`;
+  h+=`<section class="sec"><div class="sechead"><h2>Recent activity</h2><button class="sub" data-a="allLog">See all</button></div><div class="card"><div class="list">${S.log.slice(0,5).map(actRow).join("")||'<div class="empty">Quiet so far.</div>'}</div></div></section>`;
+  return h;
+}
+function sessRow(x){const a=art(x.aid),left=x.end-S.played;return `<div class="row">${cv(x.title)}<div class="grow"><b>${x.title}</b><span class="sub">${a?a.name:""} · ${STUDIOS[x.si].name}</span><div class="timer" style="margin-top:6px"><i data-end="${x.end}" data-len="${x.len}" style="width:${clamp(100-left/x.len*100,0,100)}%"></i></div></div><span class="r h num" data-left="${x.end}">${dur(left)}</span></div>`}
+const rangeBar=(k,lbl,r)=>`<div class="rng ${k==="pot"?"pot":""}"><span>${lbl}</span><span class="t"><i style="left:${r[0]}%;width:${Math.max(2,r[1]-r[0])}%"></i></span><span class="n">${rng(r)}</span></div>`;
+function vRoster(){
+  const H=HQ[S.hq];
+  let h=`<div class="seg" style="margin-top:4px"><button class="${UI.rtab!=="scout"?"on":""}" data-a="rtab" data-id="signed">Signed ${S.artists.length}/${H.slots}</button><button class="${UI.rtab==="scout"?"on":""}" data-a="rtab" data-id="scout">Scouting${S.leads.length?" · "+S.leads.length:""}</button></div>`;
+  return h+(UI.rtab==="scout"?vScout():vSigned());
+}
+function vSigned(){
+  const H=HQ[S.hq];
+  let h=`<section class="sec">`;
+  h+=S.artists.length?S.artists.map(a=>{
+    const songs=S.songs.filter(s=>s.aid===a.id),inc=songs.reduce((n,s)=>n+songIncome(s),0),b=busy(a),gl=a.gigAt-S.played;
+    return `<div class="card"><div class="row">${av(a.name)}<div class="grow"><b>${a.name}</b><span class="sub">${a.genre} · ${a.cut}% cut · ${$h(a.upkeep)} upkeep</span></div>${a.star?'<span class="tag gold">★ Star</span>':""}${b?'<span class="tag hot">Recording</span>':""}</div>
+      ${meter("Talent",a.talent)}${a.potE?rangeBar("pot","Potential",a.potE):""}${meter("Charisma",a.charisma)}${meter("Ego",a.ego)}${a.work!=null?meter("Work",a.work):""}
+      <div class="meter f"><span>Fans</span><span class="t"><i style="width:${a.fans/capFor(a)*100}%"></i></span><span class="n" style="width:auto">${short(a.fans)}</span></div>
+      <div class="sub">${songs.length} song${songs.length===1?"":"s"} · earning <b>${$h(inc)}</b>${a.talent<a.pot-1?" · still growing":" · maxed out"}</div>
+      <div class="btns"><button class="btn" data-a="goRec" data-id="${a.id}" ${b?"disabled":""}>Record</button><button class="btn ghost" data-a="gig" data-id="${a.id}" ${b||gl>0?"disabled":""}>${gl>0?"Gig in "+dur(gl):"Gig +"+$(gigPay(a))}</button><button class="btn ghost sm" data-a="drop" data-id="${a.id}">${UI.confirm==="d"+a.id?"Sure?":"Drop"}</button></div></div>`}).join(""):`<div class="card"><div class="empty">Nobody signed. Go scouting.</div><button class="btn" data-a="rtab" data-id="scout">Go scouting</button></div>`;
+  return h+`</section>`;
+}
+function vScout(){
+  const H=HQ[S.hq],free=scoutsMax()-scoutsOut(),full=S.artists.length>=H.slots;
+  let h=`<section class="sec"><div class="sechead"><h2>Send a scout</h2><small>${free} of ${scoutsMax()} scout${scoutsMax()===1?"":"s"} free</small></div><div class="card">`;
+  if(S.trip){const V=VENUES[S.trip.vi],left=S.trip.end-S.played;h+=`<div class="row"><div class="grow"><b>Out at the ${V.name}</b><span class="sub">Back with ${V.n>1?(V.n-1)+"–"+V.n:"1"} leads</span><div class="timer" style="margin-top:6px"><i data-end="${S.trip.end}" data-len="${S.trip.len}" style="width:${clamp(100-left/S.trip.len*100,0,100)}%"></i></div></div><span class="r h" data-left="${S.trip.end}">${dur(left)}</span></div>`}
+  h+=`<div class="list">${VENUES.map((V,i)=>{const lock=V.hq>S.hq;return `<div class="row"><div class="grow"><b>${V.name}</b><span class="sub">${lock?"Unlocks with the "+HQ[V.hq].name:V.note+" · "+V.min+" min"}</span></div><button class="btn sm ${lock?"ghost":""}" data-a="trip" data-id="${i}" ${lock||S.trip||!free||S.cash<V.cost?"disabled":""}>${V.cost?$(V.cost):"Free"}</button></div>`}).join("")}</div></div></section>`;
+  h+=`<section class="sec"><div class="sechead"><h2>Leads</h2><small>Ranges tighten as you dig</small></div>`;
+  if(!S.leads.length)h+=`<div class="card"><div class="empty">No leads. Send a scout somewhere.</div></div>`;
+  h+=S.leads.map(l=>{const left=l.deadline-S.played;
+    return `<div class="card"><div class="row">${av(l.name)}<div class="grow"><b>${l.name}</b><span class="sub">${l.genre} · ${l.where} · ${short(l.fans)} fans</span></div><span class="clock ${left<3600?"urgent":""}" title="Rival labels are circling">Gone in <span data-left="${l.deadline}">${dur(left)}</span></span></div>
+    ${STATS.map(([k,n])=>rangeBar(k,n,l.E[k])).join("")}
+    <div class="acts">${Object.entries(ACTS).map(([k,A])=>{const run=l.job&&l.job.k===k,done=l.done[k],c=A.cost(l);
+      return `<button class="actb ${done?"done":run?"run":""}" data-a="inv" data-id="${l.id}" data-k="${k}" ${done||l.job||!free||S.cash<c?"disabled":""}><b>${A.name}</b><small>${done?"Done":run?`<span data-left="${l.job.end}">${dur(l.job.end-S.played)}</span> left`:(c?$(c):"Free")+" · "+A.min+" min"}</small></button>`}).join("")}</div>
+    <div class="btns"><button class="btn" data-a="sign" data-id="${l.id}" ${full||l.job||S.cash<l.fee?"disabled":""}>${full?"Roster full":"Sign for "+$(l.fee)}</button><button class="btn ghost sm" data-a="pass" data-id="${l.id}">Pass</button></div>
+    <div class="sub">Wants ${l.cut}% of streams.</div></div>`}).join("");
+  return h+`</section>`;
+}
+function vStudio(){
+  const H=HQ[S.hq],free=S.artists.filter(a=>!busy(a)),roomsFull=S.sessions.length>=H.studios;
+  if(!free.some(a=>a.id===UI.art))UI.art=free[0]?free[0].id:null;
+  const ok=STUDIOS.map(s=>s.hq<=S.hq&&S.cash>=s.cost);
+  if(UI.st===null||!ok[UI.st])UI.st=Math.max(0,ok.lastIndexOf(true));
+  const a=art(UI.art),st=STUDIOS[UI.st];
+  let h="";
+  if(S.sessions.length)h+=`<section class="sec" style="margin-top:4px"><div class="sechead"><h2>Recording now</h2><small>${S.sessions.length} of ${H.studios} rooms</small></div><div class="card"><div class="list">${S.sessions.map(sessRow).join("")}</div></div></section>`;
+  h+=`<section class="sec" style="${S.sessions.length?"":"margin-top:4px"}"><div class="sechead"><h2>Book a session</h2><small>A booked room can\'t be rented out</small></div><div class="card"><span class="lbl">Who</span>`;
+  h+=free.length?`<div class="list">${free.map(x=>`<button class="opt ${x.id===UI.art?"on":""}" data-a="pickArt" data-id="${x.id}">${av(x.name)}<span class="grow" style="flex:1;min-width:0"><b>${x.name}</b><span class="sub" style="display:block">Talent ${x.talent} · ${x.genre}</span></span></button>`).join("")}</div>`:`<div class="empty">Everyone is busy or you haven't signed anyone.</div>`;
+  h+=`<span class="lbl">Where</span><div class="list">${STUDIOS.map((s,i)=>`<button class="opt ${i===UI.st?"on":""}" data-a="pickSt" data-id="${i}" ${s.hq>S.hq||S.cash<s.cost?"disabled":""}><span style="flex:1;min-width:0"><b>${s.name}</b><span class="sub" style="display:block">${s.hq>S.hq?"Unlocks with the "+HQ[s.hq].name:s.note+" · "+s.min+" min"}</span></span><span class="r g">${$(s.cost)}</span></button>`).join("")}</div>`;
+  if(a){const lo=clamp(Math.round(a.talent*st.q+a.charisma*.15-6),1,100),hi=clamp(lo+12,1,100);h+=`<div class="sub">Expected quality <b>${lo}–${hi}</b> · ready in <b>${st.min} min</b>${a.genre===S.hot?" · hot genre":""}</div>`}
+  h+=`<button class="btn hotb" data-a="book" ${a&&ok[UI.st]&&!roomsFull?"":"disabled"}>${roomsFull?"All rooms booked":"Record for "+$(st.cost)}</button></div></section>`;
+  return h;
+}
+function vCharts(){
+  let h=`<section class="sec" style="margin-top:4px"><div class="sechead"><h2>Hot 10</h2><small>Week ${S.week%52+1} · ${S.hot} is hot</small></div><div class="card"><div class="list">`;
+  h+=S.chart.map((id,i)=>{const mine=!String(id).startsWith("r");const s=mine?S.songs.find(x=>x.id===id):S.rivals.find(x=>x.id===id);if(!s)return"";
+    const was=S.chartPrev[id],pos=i+1;let mv="nw",t="NEW";if(was){if(was>pos){mv="up";t="▲"+(was-pos)}else if(was<pos){mv="dn";t="▼"+(pos-was)}else{mv="";t="–"}}
+    return `<div class="row ${mine?"mine":""}"><span class="pos">${pos}</span><span class="mv ${mv}">${t}</span>${cv(s.title)}<div class="grow"><b>${s.title}</b><span class="sub">${s.artist} · ${mine?S.label:s.label}</span></div></div>`}).join("");
+  return h+`</div></div><div class="sub" style="text-align:center">Chart spots boost streams: #1 doubles them. Updates every game week.</div></section>`;
+}
+function vCatalog(){
+  const songs=[...S.songs].sort((a,b)=>songIncome(b)-songIncome(a));
+  const T=totals();
+  let h=`<section class="sec" style="margin-top:4px"><div class="grid"><div class="box"><span class="lbl">Catalog value</span><span class="v g num">${$(catalogValue())}</span></div><div class="box"><span class="lbl">Earned all time</span><span class="v e num">${$(S.earned)}</span></div></div></section>`;
+  h+=`<section class="sec"><div class="sechead"><h2>Every song you own</h2><small>${$h(T.inc)}</small></div><div class="card"><div class="list">${songs.length?songs.slice(0,40).map(s=>`<button class="row" data-a="song" data-id="${s.id}" style="text-align:left;width:100%">${cv(s.title)}<div class="grow"><b>${s.title}</b><span class="sub">${s.artist} · Q${s.q} · ${s.peakPos?"peak #"+s.peakPos:"never charted"}</span></div><span class="r e">${$h(songIncome(s))}</span></button>`).join("")+(songs.length>40?`<div class="sub" style="text-align:center">+${songs.length-40} older songs still earning</div>`:""):'<div class="empty">No songs yet.</div>'}</div></div></section>`;
+  return h;
+}
+function songSheet(id){const s=S.songs.find(x=>x.id===id);if(!s)return"";const a=art(s.aid);
+  return `<div class="grab"></div><div class="row">${cv(s.title)}<div class="grow"><b style="font-size:17px">${s.title}</b><span class="sub">${s.artist}${a?"":" (no longer signed)"}</span></div></div>
+  <div class="grid"><div class="box"><span class="lbl">Earning</span><span class="v e num">${$h(songIncome(s))}</span></div><div class="box"><span class="lbl">Earned</span><span class="v g num">${$(s.earned)}</span></div>
+  <div class="box"><span class="lbl">Streams</span><span class="v num">${short(s.streams)}</span></div><div class="box"><span class="lbl">Peak</span><span class="v h">${s.peakPos?"#"+s.peakPos:"–"}</span></div></div>
+  <div class="sub">Quality ${s.q} · ${s.genre} · ${s.studio} · out ${Math.floor(gweeks(s.born))} weeks · artist keeps ${s.cut}%</div><button class="btn ghost" data-a="close">Close</button>`}
+function logSheet(){return `<div class="grab"></div><h2>All activity</h2><div class="card"><div class="list">${S.log.map(actRow).join("")}</div></div><button class="btn ghost" data-a="close">Close</button>`}
+
+function render(){
+  document.getElementById("cash").textContent=$(S.cash);
+  document.getElementById("view").innerHTML={home:vHome,roster:vRoster,studio:vStudio,charts:vCharts,catalog:vCatalog}[UI.tab]();
+  document.getElementById("dock").innerHTML=TABS.map(([k,n])=>`<button class="${UI.tab===k?"on":""}" data-a="tab" data-id="${k}">${ICONS[k]}${n}</button>`).join("");
+}
+function openSheet(html){document.getElementById("sheetin").innerHTML=html;document.getElementById("sheet").classList.add("open");document.getElementById("scrim").classList.add("open")}
+function closeSheet(){document.getElementById("sheet").classList.remove("open");document.getElementById("scrim").classList.remove("open")}
+function toast(t){const e=document.getElementById("toast");e.innerHTML=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2600)}
+
+/* ============ BOOT ============ */
+if(!load()){fresh();S.clock=Date.now();S.wasOpen=null}
+else{S.clock=S.last;const away=Math.min(OFFLINE_CAP,(Date.now()-S.last)/1000);if(away>5)advance(away);S.clock=Date.now();}
+if(typeof document!=="undefined"){
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+    const a=b.dataset.a,id=b.dataset.id,n=Number(id);
+    if(a!=="drop")UI.confirm=null;
+    if(a==="tab"){UI.tab=id;window.scrollTo(0,0)}
+    else if(a==="sign"){sign(n);if(!S.leads.some(l=>l.id===n))UI.rtab="signed"}
+    else if(a==="rtab")UI.rtab=id;
+    else if(a==="trip")sendScout(n);
+    else if(a==="inv")investigate(n,b.dataset.k);
+    else if(a==="pass")passLead(n);
+    else if(a==="gig")gig(n);
+    else if(a==="drop"){if(UI.confirm==="d"+n){drop(n);UI.confirm=null}else UI.confirm="d"+n}
+    else if(a==="goRec"){UI.art=n;UI.tab="studio";window.scrollTo(0,0)}
+    else if(a==="pickArt")UI.art=n;
+    else if(a==="pickSt")UI.st=n;
+    else if(a==="book"){if(book(UI.art,UI.st)){UI.art=null;toast("Session booked. Check back when the timer's done.")}}
+    else if(a==="hq")upgradeHQ();
+    else if(a==="ask")answer(Number(b.dataset.i),b.dataset.y==="1");
+    else if(a==="song"){openSheet(songSheet(n));return}
+    else if(a==="allLog"){openSheet(logSheet());return}
+    else if(a==="close"){closeSheet();return}
+    render();save();
+  });
+  let lastT=Date.now(),lastR=0;
+  setInterval(()=>{const now=Date.now(),dt=(now-lastT)/1000;lastT=now;S.clock=now-dt*1000;const wk=S.week,ns=S.songs.length,ss=S.sessions.length,sig=()=>S.leads.length+":"+(S.trip?1:0)+":"+S.leads.filter(l=>l.job).length+":"+S.artists.length,s0=sig();advance(dt);
+    document.getElementById("cash").textContent=$(S.cash);
+    document.querySelectorAll("[data-left]").forEach(el=>el.textContent=dur(Number(el.dataset.left)-S.played));
+    document.querySelectorAll("[data-end]").forEach(el=>el.style.width=clamp(100-(Number(el.dataset.end)-S.played)/Number(el.dataset.len)*100,0,100)+"%");
+    if(S.week!==wk||S.songs.length!==ns||S.sessions.length!==ss||sig()!==s0||now-lastR>5000){if(!document.getElementById("sheet").classList.contains("open")){render();lastR=now}}
+    if(now%10000<1000)save();
+  },1000);
+  render();
+}
+</script>
+</body>
+</html>
