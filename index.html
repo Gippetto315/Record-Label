@@ -13,7 +13,7 @@
 <title>Record Label</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Old+Standard+TT:wght@400;700&family=Archivo:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Covered+By+Your+Grace&family=Rock+Salt&family=Old+Standard+TT:wght@400;700&family=Archivo:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Layout: record-store sleeve. Cream paper, black ink, hard offset shadows, poster type; sticky cash sticker, dashboard home, five-tab dock */
 :root{
@@ -431,9 +431,43 @@ body[data-skin="g63"] .receipt{color:#1a1f1c}body[data-skin="g63"] .receipt .act
 body[data-skin="g63"] .ticket,body[data-skin="g63"] .ticket:nth-child(n){background:#241a33;color:#e7f2ee}body[data-skin="g63"] .ticket.lock{background:#1d2a24!important}body[data-skin="g63"] .tk1 span,body[data-skin="g63"] .tk2 span{color:#b9a8cc}
 body[data-skin="g63"] .promo em{color:#c98bff}
 .pass .btns{flex-wrap:wrap}.pass .btns .btn.sm{flex:1 0 100%;padding:7px;font-size:13px;box-shadow:none;opacity:.8}
+
+/* ===== real marker ===== */
+body[data-skin="g63"] .brand,body[data-skin="g63"] h2,body[data-skin="g63"] .nw,body[data-skin="g63"] .cover .lname,body[data-skin="g63"] .cover .nw,body[data-skin="g63"] .pname,body[data-skin="g63"] .fname,body[data-skin="g63"] .bhead b,body[data-skin="g63"] .gala b,body[data-skin="g63"] .ecat,body[data-skin="g63"] .lcard b,body[data-skin="g63"] .tk1 b,body[data-skin="g63"] .mtot b,body[data-skin="g63"] .chk2 b,body[data-skin="g63"] .box .v,body[data-skin="g63"] .nval,body[data-skin="g63"] .tlabel b,body[data-skin="g63"] .lease b,body[data-skin="g63"] .tracks li.side,body[data-skin="g63"] .dplate b,body[data-skin="g63"] .shead{font-family:"Permanent Marker",var(--display);text-transform:none!important;letter-spacing:.01em;filter:url(#ink);-webkit-font-smoothing:antialiased}
+body[data-skin="g63"] .btn,body[data-skin="g63"] .seg button,body[data-skin="g63"] .actb b,body[data-skin="g63"] .pos,body[data-skin="g63"] .pop,body[data-skin="g63"] .promo b,body[data-skin="g63"] .badge2 b,body[data-skin="g63"] .mrow b,body[data-skin="g63"] .tro b,body[data-skin="g63"] .env span,body[data-skin="g63"] .uname b,body[data-skin="g63"] .strip b,body[data-skin="g63"] .vtxt b,body[data-skin="g63"] .vutxt b,body[data-skin="g63"] .lp .ttl,body[data-skin="g63"] .rh,body[data-skin="g63"] .lease .lt,body[data-skin="g63"] .pass .band,body[data-skin="g63"] .mbanner,body[data-skin="g63"] .recbtn,body[data-skin="g63"] .sticker b{font-family:var(--body)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.04em}
+body[data-skin="g63"] .cover .nw{text-shadow:none!important;font-size:clamp(44px,14vw,60px)}body[data-skin="g63"] h2{font-size:24px}body[data-skin="g63"] .cover .lname{font-size:30px;line-height:1.05}
+body[data-skin="g63"] .btn{font-size:15px}body[data-skin="g63"] .btn.sm{font-size:12px}body[data-skin="g63"] .seg button{font-size:13px}body[data-skin="g63"] .seg4 button{font-size:12px!important}body[data-skin="g63"] .pop{font-size:20px}body[data-skin="g63"] .pop.big{font-size:24px}
+
+/* ===== signed in marker: silver + gold paint pen on black ===== */
+body[data-skin="g63"] h2,body[data-skin="g63"] .brand,body[data-skin="g63"] .pname,body[data-skin="g63"] .fname,body[data-skin="g63"] .bhead b,body[data-skin="g63"] .ecat,body[data-skin="g63"] .lcard b,body[data-skin="g63"] .tk1 b,body[data-skin="g63"] .tlabel b,body[data-skin="g63"] .lease b,body[data-skin="g63"] .tracks li.side,body[data-skin="g63"] .shead,body[data-skin="g63"] .gala b,body[data-skin="g63"] .dplate b{
+ font-family:"Covered By Your Grace","Permanent Marker",cursive!important;font-weight:400!important;letter-spacing:.02em;
+ color:#dfe4e8!important;background:linear-gradient(100deg,#ffffff 0%,#c9d0d6 30%,#f4f6f8 48%,#9aa4ad 70%,#e9edf0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body[data-skin="g63"] h2{font-size:30px;line-height:1}body[data-skin="g63"] .pname{font-size:30px}body[data-skin="g63"] .fname{font-size:30px}body[data-skin="g63"] .tk1 b{font-size:22px}
+body[data-skin="g63"] .cover .lname{font-family:"Rock Salt","Permanent Marker",cursive!important;font-size:24px!important;line-height:1.5!important;transform:rotate(-4deg);transform-origin:left;margin:4px 0 6px;
+ color:#e9edf0!important;background:linear-gradient(100deg,#ffffff,#b8c0c7 35%,#f6f8f9 55%,#9aa4ad 80%,#ffffff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body[data-skin="g63"] .cover .nw,body[data-skin="g63"] .nval,body[data-skin="g63"] .mtot b,body[data-skin="g63"] .chk2 b,body[data-skin="g63"] .box .v{font-family:"Covered By Your Grace","Permanent Marker",cursive!important;font-weight:400!important;
+ color:#f2c94c!important;background:linear-gradient(100deg,#fff1b8 0%,#e0b23a 30%,#fff4c4 50%,#b8862a 72%,#ffe28a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none!important}
+body[data-skin="g63"] .cover .nw{font-size:clamp(56px,18vw,76px)!important;line-height:.95}
+body[data-skin="g63"] .dplate b{background:none;-webkit-text-fill-color:#1b1b1b;color:#1b1b1b!important}
 </style>
 </head>
-<body data-skin="g63">
+<body data-skin="g63"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink" x="-6%" y="-15%" width="112%" height="130%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="1" seed="11" result="p1"/>
+<feColorMatrix in="p1" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -1.05" result="press"/>
+<feMorphology in="d" operator="dilate" radius="1.1" result="fat"/>
+<feComposite in="fat" in2="press" operator="in" result="fatpart"/>
+<feMerge result="body"><feMergeNode in="d"/><feMergeNode in="fatpart"/></feMerge>
+<feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="1" seed="21" result="p2"/>
+<feColorMatrix in="p2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 0 -1.15" result="pool"/>
+<feFlood flood-color="#000" flood-opacity="0.38"/><feComposite in2="pool" operator="in"/><feComposite in2="body" operator="in" result="dark"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.015 0.55" numOctaves="1" seed="9" result="st"/>
+<feColorMatrix in="st" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 1.4" result="sa"/>
+<feComposite in="body" in2="sa" operator="in" result="tex"/>
+<feGaussianBlur in="body" stdDeviation="0.8" result="bl"/>
+<feComponentTransfer in="bl" result="bleed"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+<feMerge><feMergeNode in="bleed"/><feMergeNode in="tex"/><feMergeNode in="dark"/></feMerge></filter></defs></svg>
 <div class="app">
   <div class="top"><div class="brand">Record <span>Label</span></div><div class="chip">Cash <b class="num" id="cash">$0</b></div></div>
   <main id="view"></main>
